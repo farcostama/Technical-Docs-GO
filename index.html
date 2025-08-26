@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Go Documentation</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-doc">Skip to main content</a>
+
+    <nav id="navbar" aria-label="Primary">
+      <header>Go Documentation</header>
+      <a class="nav-link" href="#Introduction">Introduction</a>
+      <a class="nav-link" href="#What_you_should_already_know">What you should already know</a>
+      <a class="nav-link" href="#Go_and_Other_Languages">Go and Other Languages</a>
+      <a class="nav-link" href="#Go_Modules_and_Project_Setup">Go Modules and Project Setup</a>
+      <a class="nav-link" href="#Variables_and_Constants">Variables and Constants</a>
+      <a class="nav-link" href="#Data_Types">Data Types</a>
+      <a class="nav-link" href="#Control_Flow">Control Flow</a>
+      <a class="nav-link" href="#Functions_and_Interfaces">Functions and Interfaces</a>
+      <a class="nav-link" href="#Concurrency">Concurrency</a>
+      <a class="nav-link" href="#Reference">Reference</a>
+    </nav>
+
+    <main id="main-doc">
+      <section class="main-section" id="Introduction">
+        <header>Introduction</header>
+        <p>Go (Golang) is an open-source programming language created by Google. It is statically typed, compiled, and designed for simplicity, performance, and concurrency.</p>
+        <p>Go is widely used in cloud computing, networking, server-side development, and command-line applications.</p>
+      </section>
+
+      <section class="main-section" id="What_you_should_already_know">
+        <header>What you should already know</header>
+        <p>Before learning Go, it helps to understand:</p>
+        <ul>
+          <li>Basic programming concepts like variables, functions, and loops.</li>
+          <li>How to use a command line or terminal.</li>
+          <li>General knowledge of C, Java, or Python is useful but not required.</li>
+        </ul>
+      </section>
+
+      <section class="main-section" id="Go_and_Other_Languages">
+        <header>Go and Other Languages</header>
+        <p>Go shares similarities with C, but offers garbage collection and a simpler syntax.</p>
+        <p>Compared to Java, Go avoids heavy OOP features, replacing them with lightweight interfaces.</p>
+        <p>Go is as simple as Python, but faster because it is compiled.</p>
+      </section>
+
+      <section class="main-section" id="Go_Modules_and_Project_Setup">
+        <header>Go Modules and Project Setup</header>
+        <p>Go Modules are the standard way to manage dependencies and project structure. They allow you to work outside of the GOPATH and handle versions cleanly.</p>
+        <p>Initialize a new module in your project folder:</p>
+        <pre><code>go mod init example.com/myproject</code></pre>
+        <p>This creates a <code>go.mod</code> file that records your module path and dependencies.</p>
+        <p>Add a dependency with:</p>
+        <pre><code>go get github.com/gorilla/mux</code></pre>
+        <p>And clean up unused packages with:</p>
+        <pre><code>go mod tidy</code></pre>
+      </section>
+
+      <section class="main-section" id="Variables_and_Constants">
+        <header>Variables and Constants</header>
+        <p>Go supports different ways of declaring variables:</p>
+        <ul>
+          <li><code>var x int = 10</code></li>
+          <li><code>y := 20</code> (short declaration)</li>
+          <li><code>const Pi = 3.14</code></li>
+        </ul>
+        <p>Go also supports enumerations with <code>iota</code>.</p>
+      </section>
+
+      <section class="main-section" id="Data_Types">
+        <header>Data Types</header>
+        <p>Common data types in Go include:</p>
+        <ul>
+          <li>Numbers: <code>int</code>, <code>float64</code></li>
+          <li>Boolean: <code>bool</code></li>
+          <li>String: <code>string</code></li>
+          <li>Collections: slices and maps</li>
+        </ul>
+        <pre><code>nums := []int{1, 2, 3}
+m := map[string]int{"a": 1, "b": 2}</code></pre>
+      </section>
+
+      <section class="main-section" id="Control_Flow">
+        <header>Control Flow</header>
+        <p>Go provides <code>if</code>, <code>for</code>, and <code>switch</code>. It has no <code>while</code>, but <code>for</code> can be used instead.</p>
+        <pre><code>for i := 0; i < 5; i++ {
+    fmt.Println(i)
+}</code></pre>
+        <p>Error handling is explicit and encouraged:</p>
+        <pre><code>f, err := os.Open("file.txt")
+if err != nil {
+    log.Fatal(err)
+}
+defer f.Close()</code></pre>
+      </section>
+
+      <section class="main-section" id="Functions_and_Interfaces">
+        <header>Functions and Interfaces</header>
+        <p>Functions in Go can return multiple values:</p>
+        <pre><code>func divide(a, b int) (int, error) {
+    if b == 0 {
+        return 0, errors.New("division by zero")
+    }
+    return a / b, nil
+}</code></pre>
+        <p>Interfaces define behavior without forcing inheritance:</p>
+        <pre><code>type Reader interface {
+    Read([]byte) (int, error)
+}</code></pre>
+      </section>
+
+      <section class="main-section" id="Concurrency">
+        <header>Concurrency</header>
+        <p>Go uses goroutines for lightweight concurrency:</p>
+        <pre><code>go func() {
+    fmt.Println("Running in a goroutine")
+}()</code></pre>
+        <p>Channels allow safe communication between goroutines:</p>
+        <pre><code>ch := make(chan int)
+go func() { ch <- 42 }()
+fmt.Println(&lt;-ch)</code></pre>
+      </section>
+
+      <section class="main-section" id="Reference">
+        <header>Reference</header>
+        <ul>
+          <li><a href="https://go.dev/doc/" target="_blank" rel="noopener">Go Official Documentation</a></li>
+          <li><a href="https://pkg.go.dev/" target="_blank" rel="noopener">Go Packages</a></li>
+          <li><a href="https://tour.golang.org/" target="_blank" rel="noopener">A Tour of Go</a></li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>
